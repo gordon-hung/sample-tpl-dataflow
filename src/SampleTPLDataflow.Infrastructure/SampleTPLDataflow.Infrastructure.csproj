@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SampleTPLDataflow.Core\SampleTPLDataflow.Core.csproj" />
+    <ProjectReference Include="..\SampleTPLDataflow.SharedKernel\SampleTPLDataflow.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

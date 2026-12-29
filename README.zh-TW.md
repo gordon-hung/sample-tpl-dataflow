@@ -1,6 +1,6 @@
-# ghlearning-tpl-dataflow-sample
+# sample-tpl-dataflow
 
-[![.NET](https://github.com/gordon-hung/ghlearning-tpl-dataflow-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-tpl-dataflow-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-tpl-dataflow-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-tpl-dataflow-sample)
+[![.NET](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-tpl-dataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-tpl-dataflow)
 
 [English](README.md) | **繁體中文**
 
@@ -21,11 +21,11 @@
 
 | 專案 | 職責 |
 |---|---|
-| `GHLearning.TPLDataflowSample.SharedKernel` | `IDataflowHandler`、`DataflowMessage`、`ICommunicationService` |
-| `GHLearning.TPLDataflowSample.Core` | `IFacebookService`、`ILineService`、`ITelegramService` |
-| `GHLearning.TPLDataflowSample.Infrastructure` | 服務實作與 `PhoneUtensil` |
-| `GHLearning.TPLDataflowSample.Application` | 資料流程處理器 |
-| `GHLearning.TPLDataflowSample.WebApi` | `TPLDataflowController`、`Program.cs` |
+| `SampleTPLDataflow.SharedKernel` | `IDataflowHandler`、`DataflowMessage`、`ICommunicationService` |
+| `SampleTPLDataflow.Core` | `IFacebookService`、`ILineService`、`ITelegramService` |
+| `SampleTPLDataflow.Infrastructure` | 服務實作與 `PhoneUtensil` |
+| `SampleTPLDataflow.Application` | 資料流程處理器 |
+| `SampleTPLDataflow.WebApi` | `TPLDataflowController`、`Program.cs` |
 | `test/*` | 應用層、基礎設施層與 Web API 測試 |
 
 ## 資料流程區塊
@@ -57,7 +57,7 @@ Rx 是處理非同步與事件導向程式設計的函式庫。它擴充 LINQ，
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.TPLDataflowSample.WebApi
+dotnet run --project src/SampleTPLDataflow.WebApi
 ```
 
 不需要外部服務：Facebook、LINE 與 Telegram 服務都換成替身。

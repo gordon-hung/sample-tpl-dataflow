@@ -1,6 +1,6 @@
-# ghlearning-tpl-dataflow-sample
+# sample-tpl-dataflow
 
-[![.NET](https://github.com/gordon-hung/ghlearning-tpl-dataflow-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-tpl-dataflow-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-tpl-dataflow-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-tpl-dataflow-sample)
+[![.NET](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-tpl-dataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-tpl-dataflow)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -21,11 +21,11 @@ The Task Parallel Library (TPL) provides dataflow components that make concurren
 
 | Project | Responsibility |
 |---|---|
-| `GHLearning.TPLDataflowSample.SharedKernel` | `IDataflowHandler`, `DataflowMessage`, `ICommunicationService` |
-| `GHLearning.TPLDataflowSample.Core` | `IFacebookService`, `ILineService`, `ITelegramService` |
-| `GHLearning.TPLDataflowSample.Infrastructure` | Service implementations and `PhoneUtensil` |
-| `GHLearning.TPLDataflowSample.Application` | The dataflow handlers |
-| `GHLearning.TPLDataflowSample.WebApi` | `TPLDataflowController`, `Program.cs` |
+| `SampleTPLDataflow.SharedKernel` | `IDataflowHandler`, `DataflowMessage`, `ICommunicationService` |
+| `SampleTPLDataflow.Core` | `IFacebookService`, `ILineService`, `ITelegramService` |
+| `SampleTPLDataflow.Infrastructure` | Service implementations and `PhoneUtensil` |
+| `SampleTPLDataflow.Application` | The dataflow handlers |
+| `SampleTPLDataflow.WebApi` | `TPLDataflowController`, `Program.cs` |
 | `test/*` | Application, infrastructure and Web API tests |
 
 ## Dataflow blocks
@@ -57,7 +57,7 @@ Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.TPLDataflowSample.WebApi
+dotnet run --project src/SampleTPLDataflow.WebApi
 ```
 
 No external service is needed: the Facebook, LINE and Telegram services are replaced with substitutes.

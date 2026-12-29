@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-tpl-dataflow-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-tpl-dataflow**.
 
 ## Read the README first
 
@@ -15,19 +15,19 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-tpl-dataflow-sample`
-- Solution: `GHLearning.TPLDataflowSample.sln`
+- GitHub: `gordon-hung/sample-tpl-dataflow`
+- Solution: `SampleTPLDataflow.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
-- Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
+- Root namespace: `SampleTPLDataflow.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.TPLDataflowSample.Application/GHLearning.TPLDataflowSample.Application.csproj` (library/app)
-  - `src/GHLearning.TPLDataflowSample.Core/GHLearning.TPLDataflowSample.Core.csproj` (library/app)
-  - `src/GHLearning.TPLDataflowSample.Infrastructure/GHLearning.TPLDataflowSample.Infrastructure.csproj` (library/app)
-  - `src/GHLearning.TPLDataflowSample.SharedKernel/GHLearning.TPLDataflowSample.SharedKernel.csproj` (library/app)
-  - `src/GHLearning.TPLDataflowSample.WebApi/GHLearning.TPLDataflowSample.WebApi.csproj` (web)
-  - `test/GHLearning.TPLDataflowSample.ApplicationTests/GHLearning.TPLDataflowSample.ApplicationTests.csproj` (tests)
-  - `test/GHLearning.TPLDataflowSample.InfrastructureTests/GHLearning.TPLDataflowSample.InfrastructureTests.csproj` (tests)
-  - `test/GHLearning.TPLDataflowSample.WebApiTests/GHLearning.TPLDataflowSample.WebApiTests.csproj` (tests)
+  - `src/SampleTPLDataflow.Application/SampleTPLDataflow.Application.csproj` (library/app)
+  - `src/SampleTPLDataflow.Core/SampleTPLDataflow.Core.csproj` (library/app)
+  - `src/SampleTPLDataflow.Infrastructure/SampleTPLDataflow.Infrastructure.csproj` (library/app)
+  - `src/SampleTPLDataflow.SharedKernel/SampleTPLDataflow.SharedKernel.csproj` (library/app)
+  - `src/SampleTPLDataflow.WebApi/SampleTPLDataflow.WebApi.csproj` (web)
+  - `test/SampleTPLDataflow.ApplicationTests/SampleTPLDataflow.ApplicationTests.csproj` (tests)
+  - `test/SampleTPLDataflow.InfrastructureTests/SampleTPLDataflow.InfrastructureTests.csproj` (tests)
+  - `test/SampleTPLDataflow.WebApiTests/SampleTPLDataflow.WebApiTests.csproj` (tests)
 
 ## Build and test
 
