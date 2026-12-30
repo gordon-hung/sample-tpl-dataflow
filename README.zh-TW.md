@@ -1,6 +1,6 @@
 # sample-tpl-dataflow
 
-[![.NET](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-tpl-dataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-tpl-dataflow)
+[![.NET](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-tpl-dataflow) [![codecov](https://codecov.io/github/gordon-hung/sample-tpl-dataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-tpl-dataflow)
 
 [English](README.md) | **繁體中文**
 
