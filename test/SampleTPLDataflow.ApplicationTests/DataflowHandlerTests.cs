@@ -107,7 +107,8 @@ public sealed class DataflowHandlerTests : IAsyncDisposable
 
 		((IDisposable)sut).Dispose();
 
-		await WaitAsync(() => _line.Count == 1);
+		await WaitAsync(() => !_line.IsEmpty);
+		Assert.Equal(new DataflowMessage("hidden:1", "only one"), Assert.Single(_line));
 	}
 
 	[Theory]
@@ -120,7 +121,10 @@ public sealed class DataflowHandlerTests : IAsyncDisposable
 		var sut = _services.GetRequiredKeyedService<IDataflowHandler>(dataflow);
 
 		((IDisposable)sut).Dispose();
-		await ((IAsyncDisposable)sut).DisposeAsync();
+		var exception = await Xunit.Record.ExceptionAsync(() => ((IAsyncDisposable)sut).DisposeAsync().AsTask());
+
+		Assert.Null(exception);
+		Assert.Empty(_line);
 	}
 
 	[Theory]
