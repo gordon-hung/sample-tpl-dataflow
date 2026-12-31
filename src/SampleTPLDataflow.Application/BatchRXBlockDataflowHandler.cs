@@ -129,7 +129,7 @@ internal class BatchRXBlockDataflowHandler(
 			_messageSubject = new Subject<DataflowMessage?>();
 			_messageSubject
 			   .Buffer(TimeSpan.FromSeconds(30), 10)  // 每 30 秒或累積 10 條訊息，就進行批次處理
-			   .Where(batch => batch.Any())  // 只處理有訊息的批次
+			   .Where(batch => batch.Count > 0)  // 只處理有訊息的批次
 			   .Do(batch => hidePhoneNumberBlock.Post(item: [.. batch!]))
 			   .Subscribe();
 		}
