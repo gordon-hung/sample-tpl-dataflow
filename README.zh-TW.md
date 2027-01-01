@@ -24,7 +24,7 @@
 | `SampleTPLDataflow.SharedKernel` | `IDataflowHandler`、`DataflowMessage`、`ICommunicationService` |
 | `SampleTPLDataflow.Core` | `IFacebookService`、`ILineService`、`ITelegramService` |
 | `SampleTPLDataflow.Infrastructure` | 服務實作與 `PhoneUtensil` |
-| `SampleTPLDataflow.Application` | 資料流程處理器 |
+| `SampleTPLDataflow.Application` | 資料流程處理器。`DataflowHandlerBase` 負責建立與完成管線，`BatchDataflowHandlerBase` 負責將一批訊息送到所有通道，各處理器只保留自己要示範的區塊 |
 | `SampleTPLDataflow.WebApi` | `TPLDataflowController`、`Program.cs` |
 | `test/*` | 應用層、基礎設施層與 Web API 測試 |
 

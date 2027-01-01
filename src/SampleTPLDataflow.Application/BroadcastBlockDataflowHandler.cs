@@ -12,113 +12,57 @@ internal class BroadcastBlockDataflowHandler(
 	IPhoneUtensil phoneUtensil,
 	IFacebookService facebookService,
 	ILineService lineService,
-	ITelegramService telegramService) : IDataflowHandler, IDisposable, IAsyncDisposable
+	ITelegramService telegramService) : DataflowHandlerBase
 {
-	private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
-	private readonly CancellationTokenSource _cancellationTokenSource = new();
 	private BroadcastBlock<DataflowMessage>? _broadcastBlock;
-	private bool _disposedValue;
 
-	public async Task HandlerAsync(DataflowMessage message, CancellationToken cancellationToken = default)
+	protected override bool IsPrepared => _broadcastBlock is not null;
+
+	protected override void Prepare()
 	{
-		if (_broadcastBlock is null)
+		// 管線由所有請求共用，不可沿用第一個請求的 CancellationToken
+		async Task SendMessageAsync(ICommunicationService service, DataflowMessage message)
 		{
-			await PrepareAsync(cancellationToken).ConfigureAwait(false);
-		}
-
-		_broadcastBlock?.Post(message);
-	}
-
-	public ValueTask DisposeAsync()
-	{
-		Dispose(true);
-		GC.SuppressFinalize(this);
-
-		return ValueTask.CompletedTask;
-	}
-
-	public void Dispose()
-	{
-		// 請勿變更此程式碼。請將清除程式碼放入 'Dispose(bool disposing)' 方法
-		Dispose(disposing: true);
-		GC.SuppressFinalize(this);
-	}
-
-	protected virtual void Dispose(bool disposing)
-	{
-		if (!_disposedValue)
-		{
-			if (disposing)
+			try
 			{
-				_broadcastBlock?.Complete();
-				_cancellationTokenSource.Cancel();
+				await service.SendMessageAsync(message, CancellationToken.None).ConfigureAwait(false);
 			}
-
-			_cancellationTokenSource.Dispose();
-			_disposedValue = true;
+			catch (Exception ex)
+			{
+				logger.LogError(ex, "發送訊息時發生錯誤");
+			}
 		}
+
+		// 建立ActionBlock
+		ActionBlock<DataflowMessage> CreateActionBlock(Func<DataflowMessage, Task> action)
+		{
+			return new ActionBlock<DataflowMessage>(action);
+		}
+
+		var facebookActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(facebookService, msg));
+		var lineActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(lineService, msg));
+		var telegramActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(telegramService, msg));
+
+		// BroadcastBlock來直接連接
+		var broadcastMessageBlock = new BroadcastBlock<DataflowMessage>(msg => msg);
+		broadcastMessageBlock.LinkTo(facebookActionBlock, LinkOptions);
+		broadcastMessageBlock.LinkTo(lineActionBlock, LinkOptions);
+		broadcastMessageBlock.LinkTo(telegramActionBlock, LinkOptions);
+
+		// 號碼隱藏處理
+		var hidePhoneNumberBlock = new TransformBlock<DataflowMessage, DataflowMessage>(msg =>
+		{
+			ArgumentNullException.ThrowIfNull(msg);
+			var phone = phoneUtensil.HidePhoneNumber(msg.Phone);
+			return new DataflowMessage(Phone: phone, Message: msg.Message);
+		});
+
+		_broadcastBlock = new(message => message);
+		_broadcastBlock.LinkTo(hidePhoneNumberBlock, LinkOptions);
+		hidePhoneNumberBlock.LinkTo(broadcastMessageBlock, LinkOptions);
 	}
 
-	private async Task PrepareAsync(CancellationToken cancellationToken = default)
-	{
-		using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _cancellationTokenSource.Token);
+	protected override void Post(DataflowMessage message) => _broadcastBlock?.Post(message);
 
-		await _semaphoreSlim.WaitAsync(cts.Token).ConfigureAwait(false);
-
-		try
-		{
-			if (_broadcastBlock is not null)
-				return;
-
-			var linkOptions = new DataflowLinkOptions()
-			{
-				PropagateCompletion = true
-			};
-
-			// 管線由所有請求共用，不可沿用第一個請求的 CancellationToken
-			async Task SendMessageAsync(ICommunicationService service, DataflowMessage message)
-			{
-				try
-				{
-					await service.SendMessageAsync(message, CancellationToken.None).ConfigureAwait(false);
-				}
-				catch (Exception ex)
-				{
-					logger.LogError(ex, "發送訊息時發生錯誤");
-				}
-			}
-
-			// 建立ActionBlock
-			ActionBlock<DataflowMessage> CreateActionBlock(Func<DataflowMessage, Task> action)
-			{
-				return new ActionBlock<DataflowMessage>(action);
-			}
-
-			var facebookActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(facebookService, msg));
-			var lineActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(lineService, msg));
-			var telegramActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(telegramService, msg));
-
-			// BroadcastBlock來直接連接
-			var broadcastMessageBlock = new BroadcastBlock<DataflowMessage>(msg => msg);
-			broadcastMessageBlock.LinkTo(facebookActionBlock, linkOptions);
-			broadcastMessageBlock.LinkTo(lineActionBlock, linkOptions);
-			broadcastMessageBlock.LinkTo(telegramActionBlock, linkOptions);
-
-			// 號碼隱藏處理
-			var hidePhoneNumberBlock = new TransformBlock<DataflowMessage, DataflowMessage>(msg =>
-			{
-				ArgumentNullException.ThrowIfNull(msg);
-				var phone = phoneUtensil.HidePhoneNumber(msg.Phone);
-				return new DataflowMessage(Phone: phone, Message: msg.Message);
-			});
-
-			_broadcastBlock = new(message => message);
-			_broadcastBlock.LinkTo(hidePhoneNumberBlock, linkOptions);
-			hidePhoneNumberBlock.LinkTo(broadcastMessageBlock, linkOptions);
-		}
-		finally
-		{
-			_semaphoreSlim.Release();
-		}
-	}
+	protected override void Complete() => _broadcastBlock?.Complete();
 }

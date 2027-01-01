@@ -24,7 +24,7 @@ The Task Parallel Library (TPL) provides dataflow components that make concurren
 | `SampleTPLDataflow.SharedKernel` | `IDataflowHandler`, `DataflowMessage`, `ICommunicationService` |
 | `SampleTPLDataflow.Core` | `IFacebookService`, `ILineService`, `ITelegramService` |
 | `SampleTPLDataflow.Infrastructure` | Service implementations and `PhoneUtensil` |
-| `SampleTPLDataflow.Application` | The dataflow handlers |
+| `SampleTPLDataflow.Application` | The dataflow handlers. `DataflowHandlerBase` builds and completes the pipeline, `BatchDataflowHandlerBase` delivers a batch to every channel, and each handler only contains the blocks it demonstrates |
 | `SampleTPLDataflow.WebApi` | `TPLDataflowController`, `Program.cs` |
 | `test/*` | Application, infrastructure and Web API tests |
 
