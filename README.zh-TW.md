@@ -1,6 +1,6 @@
 # sample-tpl-dataflow
 
-[![.NET](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-tpl-dataflow) [![codecov](https://codecov.io/github/gordon-hung/sample-tpl-dataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-tpl-dataflow) [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=gordon-hung_sample-tpl-dataflow&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gordon-hung_sample-tpl-dataflow)
+[![.NET](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-tpl-dataflow) [![codecov](https://codecov.io/github/gordon-hung/sample-tpl-dataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-tpl-dataflow) [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=gordon-hung_sample-tpl-dataflow&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gordon-hung_sample-tpl-dataflow) [![OSV-Scanner](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/osv-scanner.yml/badge.svg)](https://github.com/gordon-hung/sample-tpl-dataflow/actions/workflows/osv-scanner.yml)
 
 [English](README.md) | **繁體中文**
 
